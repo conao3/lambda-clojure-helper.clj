@@ -24,11 +24,15 @@ Add the following dependency to your `project.clj`:
 :plugins [[com.conao3/lambda-clojure-helper "0.0.2"]]
 ```
 
+The 0.0.2 release on Clojars names the task `lein aws` and fails to load on Leiningen 2.12.0. To use the `lein lambda` task described below, run `lein install` in the `lambda-clojure-helper/` directory. It installs the source of this repository into your local Maven repository as 0.0.2.
+
 ## Usage
 
 ```bash
 lein lambda <action> [options]
 ```
+
+Run `lein lambda` without an action to print the usage. Leiningen handles `-h` and `--help` itself and prints the docstring of the task.
 
 ### Available Actions
 
