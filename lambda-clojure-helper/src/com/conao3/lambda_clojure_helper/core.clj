@@ -9,7 +9,7 @@
   (:gen-class))
 
 (def user-config
-  (edn/read-string (slurp "resources/lambda-clojure-helper-config.edn")))
+  (delay (edn/read-string (slurp "resources/lambda-clojure-helper-config.edn"))))
 
 (def cli-options
   ;; An option with a required argument
@@ -98,7 +98,7 @@
   (println (:out (sh "echo" "Lambda-clojure-helper"))))
 
 (defn action-show-config [options]
-  (println user-config))
+  (println @user-config))
 
 (defn action-dryrun [{:keys [verbose], :as options}]
   (when verbose

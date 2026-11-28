@@ -1,7 +1,7 @@
 (ns leiningen.lambda
   (:require [leinjacker.deps :as deps]
             [leinjacker.eval :as eval]
-            [lambda-clojure-helper.core :as helper]))
+            [com.conao3.lambda-clojure-helper.core :as helper]))
 
 (defn lambda
   "Deploy Clojure functions to AWS lambda."
