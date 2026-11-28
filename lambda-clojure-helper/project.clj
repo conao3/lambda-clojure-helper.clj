@@ -3,12 +3,12 @@
   :url "http://github.com/conao3/lambda-clojure-helper"
   :license {:name "Affero General Public License version 3 or lator"
             :url "https://www.gnu.org/licenses/agpl-3.0.html"}
-  :dependencies [[org.clojure/clojure "1.12.6"]
+  :dependencies [[org.clojure/clojure "1.12.7"]
                  [org.clojure/tools.cli "1.4.256"]
                  [org.clojure/data.json "2.5.2"]
                  [myguidingstar/clansi "1.3.0"]
                  [com.cognitect.aws/api       "0.8.847"]
-                 [com.cognitect.aws/endpoints "871.2.57.8"]
+                 [com.cognitect.aws/endpoints "871.2.59.1"]
                  [com.cognitect.aws/s3        "871.2.55.11"]
                  [leinjacker "0.4.3" :exclusions [org.clojure/clojure]]]
 
