@@ -1,4 +1,12 @@
-# lambda-clojure-helper
+<p align="center"><img src="docs/assets/banner.png" alt="lambda-clojure-helper.clj: A helper to work JVM Clojure on AWS Lambda" width="880"></p>
+
+<p align="center"><strong>A helper to work JVM Clojure on AWS Lambda</strong></p>
+
+<p align="center"><a href="https://github.com/conao3/lambda-clojure-helper.clj/actions/workflows/test.yml"><img src="https://github.com/conao3/lambda-clojure-helper.clj/actions/workflows/test.yml/badge.svg?branch=master" alt="CI"></a> <a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/lambda-clojure-helper.clj" alt="License"></a> <a href="https://github.com/conao3/lambda-clojure-helper.clj/stargazers"><img src="https://img.shields.io/github/stars/conao3/lambda-clojure-helper.clj?style=flat" alt="GitHub stars"></a></p>
+
+<p align="center"><a href="#installation">Installation</a> | <a href="#usage">Usage</a> | <a href="#configuration">Configuration</a> | <a href="#license">License</a></p>
+
+<h1>lambda-clojure-helper.clj</h1>
 
 A Leiningen plugin for deploying Clojure functions to AWS Lambda.
 
