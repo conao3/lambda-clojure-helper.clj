@@ -7,7 +7,7 @@
   (testing "help option exits OK with usage"
     (let [{:keys [exit-message ok?]} (validate-args ["-h"])]
       (is (true? ok?))
-      (is (string/includes? exit-message "Usage: lein aws <actions> [options]"))))
+      (is (string/includes? exit-message "Usage: lein lambda <actions> [options]"))))
   (testing "each known action is accepted"
     (doseq [action ["echo" "show-config" "dryrun" "deploy"]]
       (is (= {:action action :options {:verbose false}}
@@ -32,7 +32,7 @@
   (is (= (string/join \newline
                       ["A helper to work Clojure on AWS Lambda"
                        ""
-                       "Usage: lein aws <actions> [options]"
+                       "Usage: lein lambda <actions> [options]"
                        ""
                        "Actions:"
                        "  echo            system command execution test"

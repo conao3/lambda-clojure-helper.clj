@@ -26,7 +26,7 @@
 (defn usage [options-summary]
   (->> ["A helper to work Clojure on AWS Lambda"
         ""
-        "Usage: lein aws <actions> [options]"
+        "Usage: lein lambda <actions> [options]"
         ""
         "Actions:"
         "  echo            system command execution test"
