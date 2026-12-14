@@ -23,7 +23,7 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - uses: DeLaGuardo/setup-clojure@13.7.0
+      - uses: DeLaGuardo/setup-clojure@13.8.0
         with:
           lein: 2.12.0
 
