@@ -27,5 +27,18 @@ jobs:
         with:
           lein: 2.12.0
 
+      - name: Install the plugin from this checkout
+        if: matrix.project == 'sample-project'
+        working-directory: lambda-clojure-helper
+        run: lein install
+
       - name: Run tests
         run: lein test
+
+      - name: Verify the plugin task without AWS
+        if: matrix.project == 'sample-project'
+        run: |
+          lein lambda
+          lein lambda show-config
+          lein lambda validate-config
+          lein lambda dryrun --verbose

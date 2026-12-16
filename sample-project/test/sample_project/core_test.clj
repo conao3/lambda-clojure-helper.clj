@@ -1,6 +1,6 @@
 (ns sample-project.core-test
-  (:require [clojure.test :refer :all]
-            [sample-project.core :refer :all]))
+  (:require [clojure.test :refer [deftest is]]
+            [sample-project.core :refer [foo hello-lambda]]))
 
 (deftest hello-lambda-test
   (is (= {'statusCode 200

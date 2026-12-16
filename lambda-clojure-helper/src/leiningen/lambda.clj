@@ -1,10 +1,11 @@
 (ns leiningen.lambda
-  (:require [leinjacker.deps :as deps]
-            [leinjacker.eval :as eval]
-            [com.conao3.lambda-clojure-helper.core :as helper]))
+  (:require [com.conao3.lambda-clojure-helper.core :as helper]
+            [leiningen.core.main :as main]))
 
 (defn lambda
-  "Deploy Clojure functions to AWS lambda."
-  [project & args]
-  ;; (leiningen.core.main/info "Hello AWS!")
-  (apply helper/-main args))
+  "Show and validate Lambda helper configuration or query AWS API Gateway.
+  Run lein lambda without arguments for the action and option list."
+  [_project & args]
+  (let [status (helper/run-cli args)]
+    (when-not (zero? status)
+      (main/exit status))))

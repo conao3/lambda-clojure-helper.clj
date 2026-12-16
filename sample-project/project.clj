@@ -6,6 +6,7 @@
   :dependencies [[org.clojure/clojure "1.12.8"]
                  [org.clojure/data.json "2.5.2"]
                  [com.conao3/lambda-clojure-helper "0.0.2"]]
+  :plugins [[com.conao3/lambda-clojure-helper "0.0.2"]]
   :repl-options {:init-ns sample-project.core}
   :java-source-paths ["src/java"]
   :aot :all)
