@@ -8,8 +8,8 @@
                  [org.clojure/data.json "2.5.2"]
                  [myguidingstar/clansi "1.3.0"]
                  [com.cognitect.aws/api       "0.8.847"]
-                 [com.cognitect.aws/endpoints "871.2.59.14"]
-                 [com.cognitect.aws/s3        "871.2.59.14"]
+                 [com.cognitect.aws/endpoints "871.2.61.1"]
+                 [com.cognitect.aws/s3        "871.2.61.1"]
                  [leinjacker "0.4.3" :exclusions [org.clojure/clojure]]]
 
   :repositories [["clojars" {:url "https://clojars.org/repo"
