@@ -18,12 +18,20 @@
   ([status message cause]
    (ex-info message {::exit-status status} cause)))
 
+(defn- pr-edn-str [value]
+  (binding [*print-dup* false
+            *print-length* nil
+            *print-level* nil
+            *print-meta* false
+            *print-readably* true]
+    (pr-str value)))
+
 (defn read-config
   "Read exactly one EDN value from a UTF-8 configuration file."
   ([] (read-config default-config-path))
   ([path]
    (try
-     (with-open [reader (PushbackReader. (io/reader path :encoding "UTF-8"))]
+     (with-open [reader (PushbackReader. (io/reader (io/file path) :encoding "UTF-8"))]
        (let [eof (Object.)
              opts {:eof eof}
              read-form (fn []
@@ -128,7 +136,7 @@
                                   default-config-path)))
          out (check-gateways)]
      (try
-       (spit cache-path (pr-str config) :encoding "UTF-8")
+       (spit cache-path (pr-edn-str config) :encoding "UTF-8")
        (catch IOException e
          (throw (cli-error 1 (str "Could not write configuration cache: " cache-path) e))))
      (println out))))
@@ -137,7 +145,7 @@
   (println "Lambda-clojure-helper\n"))
 
 (defn action-show-config [{:keys [config]}]
-  (prn (read-config (or config default-config-path))))
+  (println (pr-edn-str (read-config (or config default-config-path)))))
 
 (defn- function-declarations [path]
   (let [config (read-config path)
@@ -165,7 +173,7 @@
   (when verbose
     (let [config (read-config (or (:config options) default-config-path))]
       (print (style "user-config: " :green))
-      (prn config)))
+      (println (pr-edn-str config))))
   (println options))
 
 (defn action-deploy [{:keys [config]}]
@@ -199,6 +207,9 @@
 (defn -main
   "Run the Lambda helper task from a standalone JVM."
   [& args]
-  (let [status (run-cli args)]
+  (let [status (try
+                 (run-cli args)
+                 (finally
+                   (shutdown-agents)))]
     (when-not (zero? status)
       (System/exit status))))

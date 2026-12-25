@@ -168,3 +168,41 @@
           (fn []
             (is (string/includes? (:err (invoke "deploy" "-c" config))
                                   "Could not write configuration cache"))))))))
+
+(deftest edn-serialization-ignores-printer-limits-test
+  (with-fixtures
+    (fn [dir]
+      (let [expected {:functions ['a 'b 'c 'd] :nested {:deep {:keys [1 2 3]}}}
+            expected-str (pr-str expected)
+            path (fixture dir "large.edn" expected-str)
+            cache (.getPath (io/file dir ".cache.edn"))]
+        (binding [*print-length* 1
+                  *print-level* 1
+                  *print-readably* false]
+          (is (= expected (edn/read-string (:out (invoke "show-config" "-c" path)))))
+          (let [{:keys [status out]} (invoke "dryrun" "-v" "-c" path)]
+            (is (= 0 status))
+            (is (string/includes? out expected-str)))
+          (with-redefs-fn
+            {#'helper/cache-path cache
+             #'shell/sh (constantly {:exit 0 :out "{\"items\":[]}" :err ""})}
+            (fn []
+              (is (= 0 (:status (invoke "deploy" "-c" path))))
+              (is (= expected (edn/read-string (slurp cache)))))))))))
+
+(deftest read-config-rejects-url-strings-test
+  (with-fixtures
+    (fn [dir]
+      (let [path (fixture dir "local.edn" "{:functions [local-fn]}")
+            url-str (.toString (.toURL (io/file path)))
+            {:keys [status out err]} (invoke "show-config" "-c" url-str)]
+        (is (= 1 status))
+        (is (= "" out))
+        (is (string/includes? err "Could not read configuration"))))))
+
+(deftest main-shuts-down-agents-test
+  (let [shutdown-called (atom 0)]
+    (with-redefs [helper/run-cli (constantly 0)
+                  shutdown-agents (fn [] (swap! shutdown-called inc))]
+      (helper/-main "echo")
+      (is (= 1 @shutdown-called)))))
