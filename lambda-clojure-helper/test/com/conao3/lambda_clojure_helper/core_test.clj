@@ -93,6 +93,27 @@
         (testing "echo no longer depends on a shell executable"
           (is (= {:status 0 :out "Lambda-clojure-helper\n\n" :err ""} (invoke "echo"))))))))
 
+(deftest config-utf8-test
+  (with-fixtures
+    (fn [dir]
+      (let [path (fixture dir "config.edn" "{:functions [bad\uFFFDname]}")
+            cache (fixture dir ".cache.edn" "{}")]
+        (is (= [(symbol "bad\uFFFDname")] (:functions (helper/read-config path))))
+        (with-open [out (io/output-stream path)]
+          (.write out (.getBytes "{:functions [bad" "UTF-8"))
+          (.write out 0xff)
+          (.write out (.getBytes "name]}" "UTF-8")))
+        (with-redefs-fn
+          {#'helper/cache-path cache
+           #'shell/sh (fn [& _] (throw (AssertionError. "Unexpected shell command")))}
+          (fn []
+            (doseq [args [["validate-config"] ["show-config"] ["dryrun" "-v"] ["deploy"]]]
+              (let [{:keys [status out err]} (apply invoke "-c" path args)]
+                (is (= 1 status))
+                (is (= "" out))
+                (is (string/includes? err path))))
+            (is (= "{}" (slurp cache)))))))))
+
 (deftest validate-config-test
   (with-fixtures
     (fn [dir]

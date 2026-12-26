@@ -6,7 +6,8 @@
             [clojure.java.shell :refer [sh]]
             [clojure.string :as string]
             [clojure.tools.cli :refer [parse-opts]])
-  (:import [java.io IOException PushbackReader])
+  (:import [java.io IOException PushbackReader]
+           [java.nio.file Files])
   (:gen-class))
 
 (def ^:private default-config-path "resources/lambda-clojure-helper-config.edn")
@@ -31,7 +32,7 @@
   ([] (read-config default-config-path))
   ([path]
    (try
-     (with-open [reader (PushbackReader. (io/reader (io/file path) :encoding "UTF-8"))]
+     (with-open [reader (PushbackReader. (Files/newBufferedReader (.toPath (io/file path))))]
        (let [eof (Object.)
              opts {:eof eof}
              read-form (fn []
