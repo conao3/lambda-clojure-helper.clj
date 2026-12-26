@@ -1,0 +1,45 @@
+{
+  "base": "415140cc3b19ec17036647866251711231bb9663",
+  "environment": "Codex Cloud, OpenJDK 21.0.13, Clojure 1.12.8",
+  "command": "java -cp 'lambda-clojure-helper/src:lambda-clojure-helper/test:sample-project/src:sample-project/test:/tmp/theo26721/lib/*' clojure.main -e \"(require 'com.conao3.lambda-clojure-helper.core-test 'sample-project.core-test) (let [r (clojure.test/run-tests 'com.conao3.lambda-clojure-helper.core-test 'sample-project.core-test)] (System/exit (+ (:fail r) (:error r))))\"",
+  "classpath_jars": [
+    "clansi-1.3.0.jar",
+    "clojure-1.12.8.jar",
+    "core.specs.alpha-0.4.74.jar",
+    "data.json-2.5.2.jar",
+    "spec.alpha-0.5.238.jar",
+    "tools.cli-1.4.256.jar"
+  ],
+  "method": "Repository root, fresh JVM per run, monotonic wall clock including startup. Direct clojure.test without Leiningen resolution or AOT. Other VM tasks may overlap.",
+  "runs": 10,
+  "wall_seconds": [
+    5.609862,
+    6.884602,
+    4.953695,
+    4.961249,
+    5.90326,
+    6.497858,
+    6.783636,
+    8.179181,
+    7.833167,
+    5.944422
+  ],
+  "median_seconds": 6.22114,
+  "tests_per_run": 10,
+  "assertions_per_run": 120,
+  "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "failures": 0,
+  "errors": 0,
+  "observed_flakes": 0
+}

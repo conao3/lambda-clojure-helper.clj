@@ -1,0 +1,68 @@
+{
+  "stage": 1,
+  "scope": [
+    "lambda-clojure-helper/project.clj",
+    "lambda-clojure-helper/src/com/conao3/lambda_clojure_helper/core.clj",
+    "lambda-clojure-helper/src/leiningen/lambda.clj",
+    "lambda-clojure-helper/test/com/conao3/lambda_clojure_helper/core_test.clj",
+    "sample-project/project.clj",
+    "sample-project/resources/lambda-clojure-helper-config.edn",
+    "sample-project/src/sample_project/core.clj",
+    "sample-project/test/sample_project/core_test.clj"
+  ],
+  "findings": [
+    {
+      "id": 1,
+      "category": "bug",
+      "file": "lambda-clojure-helper/src/com/conao3/lambda_clojure_helper/core.clj",
+      "lines": "34-47,150-164",
+      "title": "Malformed UTF-8 changes a function name",
+      "evidence": "In {:functions [bad<FF>name]}, <FF> denotes one raw byte 0xFF. read-config returns a symbol containing U+FFFD and validate-config reports one valid function with status 0. Check strict decoding and a failing fixture."
+    },
+    {
+      "id": 2,
+      "category": "legacy",
+      "file": "lambda-clojure-helper/src/com/conao3/lambda_clojure_helper/core.clj",
+      "lines": "51-53",
+      "title": "Unused delayed configuration",
+      "evidence": "No repository code dereferences user-config. CLI actions read files on demand. Check external users of this public var."
+    },
+    {
+      "id": 3,
+      "category": "wrappers",
+      "file": "lambda-clojure-helper/src/com/conao3/lambda_clojure_helper/core.clj",
+      "lines": "99-114",
+      "title": "Isolated shell helper chain",
+      "evidence": "aws-shell-command prefixes aws and forwards to shell-command-json, shell-command and exit. No task calls this chain. check-gateways calls sh directly and propagates status without exiting. All four helpers are public."
+    },
+    {
+      "id": 4,
+      "category": "dependencies",
+      "file": "lambda-clojure-helper/project.clj",
+      "lines": "10-13",
+      "title": "Unreferenced plugin dependencies",
+      "evidence": "Neither project imports the Cognitect AWS API, endpoints, S3 or leinjacker. Check downstream classpath requirements before pruning."
+    },
+    {
+      "id": 5,
+      "category": "scaffold",
+      "file": "sample-project/src/sample_project/core.clj",
+      "lines": "9-12",
+      "title": "Sample greeting outside the handler",
+      "evidence": "Only foo-test (sample-project/test/sample_project/core_test.clj lines 11-13) calls foo. It checks real output. The configured handler is hello-lambda."
+    },
+    {
+      "id": 6,
+      "category": "duplication",
+      "file": "lambda-clojure-helper/src/com/conao3/lambda_clojure_helper/core.clj",
+      "lines": "55-60,195-200",
+      "title": "Action names maintained twice",
+      "evidence": "The help and validation table and the case dispatch enumerate the same five names. A missing case can leave an accepted action without a handler."
+    }
+  ],
+  "exclusions": [
+    "No unfailable tests, comments restating code or fixed sleeps.",
+    "The legacy deploy path has documented precedence and test coverage.",
+    "action-deploy adapts an options map to a path. The Leiningen entry point translates nonzero statuses."
+  ]
+}
